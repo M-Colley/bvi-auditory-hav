@@ -1,24 +1,72 @@
 # Effects of Auditory Information for People With Visual Impairments in Highly Automated Vehicles
 
-This repository contains the study data, the R analysis script, and the generated figures for the paper:
+This repository contains the analysis code, the auditory stimuli, and the generated figures for the paper:
 
-> Mark Colley, Tobias Aescht, Omid Rajabi, Max Rädler, Pascal Jansen, and Enrico Rukzio. 2026. **Effects of Auditory Information for People With Visual Impairments in Highly Automated Vehicles.** [TODO: venue]. DOI: [TODO]
+> Mark Colley, Tobias Aescht, Omid Rajabi, Max Rädler, Pascal Jansen, and Enrico Rukzio. 2026. **Effects of Auditory Information for People With Visual Impairments in Highly Automated Vehicles.** In *18th International Conference on Automotive User Interfaces and Interactive Vehicular Applications (AutomotiveUI '26), September 20–23, 2026, Gothenburg, Sweden.* ACM, New York, NY, USA. DOI: [10.1145/3828157.3828774](https://doi.org/10.1145/3828157.3828774)
 
-In an online video-based study (N=35; 12 participants who are blind or visually impaired, BVI), we compared three levels of auditory information communication in a highly automated vehicle: **low** (safety-relevant information only), **medium** (additionally vehicle control and route updates), and **high** (additionally sightseeing and destination information).
+The **study data are archived separately on Zenodo** ([10.5281/zenodo.22145814](https://doi.org/10.5281/zenodo.22145814)) and are downloaded automatically by the analysis script — see [Study data](#study-data-zenodo).
+
+## Abstract
+
+Automated vehicles promise to improve accessibility and access to personal mobility for everyone. However, their design and current research trends in visualizing relevant information do not reflect this commitment to accessibility for users with visual impairments. Therefore, we designed and implemented a visual and auditory communication concept for people with visual impairments seated inside fully automated vehicles. Furthermore, in an online video-based study (N=35, 12 with visual impairments), we compared three levels of auditory information communication: low (safety-relevant information only), medium (additionally including vehicle control and route updates), and high (additionally including sightseeing and destination information). Results showed that trust and user experience significantly improved with additional information, with a corresponding, albeit less robust, effect on perceived safety. However, they also revealed that a potential information saturation was reached with medium information. Our work helps to improve the accessibility of automated vehicles by guiding designers towards adequate information communication.
+
+**Keywords:** automated vehicles; accessibility; user study
+
+## Study design
+
+Mixed design, online video-based study (N=35, of whom 12 are blind or visually impaired, BVI).
+
+- **Information content** (within-subjects, 3 levels): low, medium, high. Every participant watched all three ≈6-minute videos of the same route in counterbalanced order (balanced Latin square).
+- **Sightedness** (quasi-experimental between-subjects factor): BVI (n=12) vs. sighted (n=23).
+
+The five information categories and their cumulative (nested) assignment to the three conditions:
+
+| Level | Information type | Content |
+|---|---|---|
+| A | Safety-relevant | indications, warning signals, start/stop |
+| B | Vehicle control | steering, vehicle intentions, journey start/end |
+| C | Route updates | progress, time change, section |
+| D | Sightseeing | sights, POIs, environment |
+| E | Destination | environment information, navigation aids |
+
+| Condition | `ConditionID` | `infoContent` | Levels conveyed |
+|---|---|---|---|
+| low information | `1` | `Few` | A |
+| medium information | `2` | `Medium` | A, B, C |
+| high information | `3` | `Most` | A, B, C, D, E |
+
+The visual dashboard design was identical across all three conditions; only the auditory information varied. Speech output was generated with the Google Cloud Text-to-Speech engine (WaveNet-G); the four non-speech cues are in `sounds/`.
 
 ## Citation
 
-If you use this data or code, please cite the paper:
+If you use this code or the data, please cite the paper:
 
 ```bibtex
 @inproceedings{colley2026auditoryBVI,
   author    = {Colley, Mark and Aescht, Tobias and Rajabi, Omid and R{\"a}dler, Max and Jansen, Pascal and Rukzio, Enrico},
   title     = {Effects of Auditory Information for People With Visual Impairments in Highly Automated Vehicles},
   year      = {2026},
-  booktitle = {[TODO: venue]},
+  isbn      = {979-8-4007-2814-3},
   publisher = {Association for Computing Machinery},
   address   = {New York, NY, USA},
-  doi       = {[TODO]}
+  url       = {https://doi.org/10.1145/3828157.3828774},
+  doi       = {10.1145/3828157.3828774},
+  booktitle = {18th International Conference on Automotive User Interfaces and Interactive Vehicular Applications},
+  location  = {Gothenburg, Sweden},
+  series    = {AutomotiveUI '26}
+}
+```
+
+and the dataset:
+
+```bibtex
+@dataset{colley2026auditoryBVIdata,
+  author    = {Colley, Mark},
+  title     = {Data for Effects of Auditory Information for People With Visual Impairments in Highly Automated Vehicles},
+  year      = {2026},
+  publisher = {Zenodo},
+  url       = {https://doi.org/10.5281/zenodo.22145814},
+  doi       = {10.5281/zenodo.22145814}
 }
 ```
 
@@ -26,15 +74,23 @@ If you use this data or code, please cite the paper:
 
 | File | Description |
 |---|---|
-| `bvi-auditory-hav.R` | Complete analysis script (demographics, all statistical tests, all figures) |
-| `bvi-auditory-hav.xlsx` | Study data (see sheet description below) |
-| `analyze_auditory_cues.py` | Sound analysis script |
-| `plots/` | Figures generated by the script |
-| `sounds/` | Sounds used in the study - all licensed under the Creative Commons Attribution license from https://notificationsounds.com/ |
+| `bvi-auditory-hav.R` | Complete analysis script (downloads the data, demographics, all statistical tests, all figures) |
+| `analyze_auditory_cues.py` | Acoustic analysis of the four auditory cues (appendix table and figure) |
+| `plots/` | Figures generated by the R script |
+| `sounds/` | The four non-speech cues used in the study, from [notificationsounds.com](https://notificationsounds.com/) under the Creative Commons Attribution 4.0 license |
+| `data/` | Created on the first run; holds the study data downloaded from Zenodo (not tracked in git) |
 
+## Study data (Zenodo)
 
+The study data are **not stored in this repository**. They are archived on Zenodo under CC BY 4.0:
 
-### Data (`bvi-auditory-hav.xlsx`)
+- **This version:** [10.5281/zenodo.22145814](https://doi.org/10.5281/zenodo.22145814)
+- **All versions (concept DOI):** [10.5281/zenodo.22145813](https://doi.org/10.5281/zenodo.22145813)
+- **File:** `bvi-auditory-hav.xlsx` (69,674 bytes, MD5 `8e3ba40c4723c5b8ebca430df6de98fa`)
+
+`bvi-auditory-hav.R` downloads the file into `data/` on its first run and verifies the MD5 checksum; subsequent runs reuse the local copy. Delete the `data/` folder to force a fresh download. If the machine has no internet access, download the file manually from <https://zenodo.org/records/22145814> and place it in `data/`.
+
+### Sheets in `bvi-auditory-hav.xlsx`
 
 | Sheet | Content |
 |---|---|
@@ -60,51 +116,9 @@ In `Final`: `reasonable`, `necessary`, `wouldUse` (1–7); usefulness of the inf
 
 **Exclusions:** 39 complete responses were collected; four were excluded during data cleaning (one participant failed all three attention checks and reported video-buffering problems). All analyses use N=35.
 
-## Auditory-cue acoustic analysis
-
-`audio_analysis/analyze_auditory_cues.py` measures, for each cue, a set of
-temporal and spectral descriptors (active duration, attack, decay, spectral
-centroid, 95 % roll-off, spectral flatness, onset count, dominant partials, and
-fundamental/pitch estimates) directly from the deployed audio files. It is the
-exact pipeline used to produce the acoustic-characterisation table and figure
-in the paper's appendix.
-
-### Requirements
-
-- Python ≥ 3.12
-- `numpy`, `scipy` (scipy is pulled in by librosa)
-- `librosa` ≥ 0.10 (tested with 1.0; also works on 0.10/0.11)
-- `matplotlib`
-- **ffmpeg** on the system `PATH` (required to decode MP3)
-
-```bash
-pip install "librosa>=0.10" matplotlib numpy
-# system ffmpeg, e.g.:  sudo apt-get install ffmpeg   |   brew install ffmpeg
-```
-
-### Usage
-
-Analyse the four stimuli and write all outputs to `cue_analysis_out/`:
-
-```bash
-python audio_analysis/analyze_auditory_cues.py \
-    sounds/insight-578.mp3 \
-    sounds/done-for-you-612.mp3 \
-    sounds/i-demand-attention-244.mp3 \
-    sounds/gesture-192.mp3 \
-    --outdir audio_analysis/cue_analysis_out
-```
-
-A whole directory of audio files can be passed instead of individual paths:
-
-```bash
-python audio_analysis/analyze_auditory_cues.py stimuli/ --recursive
-```
-
-
 ## Reproducing the analysis
 
-The analyses reported in the paper were run with **R 4.6.0** (packages as of June 2026, ggstatsplot 1.0.0).
+The analyses reported in the paper were run with **R 4.6.0** and RStudio 2026.05.1 (packages as of June 2026, ggstatsplot 1.0.0).
 
 ```r
 install.packages(c("easystats", "ARTool", "dplyr", "tidyr", "ggplot2",
@@ -112,12 +126,16 @@ install.packages(c("easystats", "ARTool", "dplyr", "tidyr", "ggplot2",
 remotes::install_github("M-Colley/colleyRstats")
 ```
 
-Then run the script from this directory (it sets its working directory automatically):
+Then run the script from this directory (it sets its working directory automatically and downloads the data from Zenodo on the first run):
 
 ```r
 source("bvi-auditory-hav.R")
-# or from the command line:
-# Rscript bvi-auditory-hav.R
+```
+
+or from the command line:
+
+```bash
+Rscript bvi-auditory-hav.R
 ```
 
 Statistical pipeline, as described in the paper:
@@ -138,14 +156,53 @@ The analysis pipeline uses [colleyRstats](https://github.com/M-Colley/colleyRsta
 | `plots/reasonable_ggstats.pdf` | Reasonability ratings (BVI vs. sighted) |
 | `plots/tlx_interaction.pdf`, `plots/ps_score_interaction.pdf` | Generated by the script; not included in the paper |
 
+## Auditory-cue acoustic analysis
+
+`analyze_auditory_cues.py` measures, for each cue, a set of temporal and spectral descriptors (active duration, attack, decay, spectral centroid, 95 % roll-off, spectral flatness, onset count, dominant partials, and fundamental/pitch estimates) directly from the deployed audio files. It is the exact pipeline used to produce the acoustic-characterisation table and figure in the paper's appendix.
+
+### Requirements
+
+- Python ≥ 3.12
+- `numpy`, `scipy` (scipy is pulled in by librosa)
+- `librosa` ≥ 0.10 (tested with 1.0; also works on 0.10/0.11)
+- `matplotlib`
+- **ffmpeg** on the system `PATH` (required to decode MP3)
+
+```bash
+pip install "librosa>=0.10" matplotlib numpy
+```
+
+System ffmpeg, e.g.:
+
+```bash
+sudo apt-get install ffmpeg
+```
+
+### Usage
+
+Analyse the four stimuli and write all outputs to `cue_analysis_out/`:
+
+```bash
+python analyze_auditory_cues.py sounds/insight-578.mp3 sounds/done-for-you-612.mp3 sounds/i-demand-attention-244.mp3 sounds/gesture-192.mp3 --outdir cue_analysis_out
+```
+
+A whole directory of audio files can be passed instead of individual paths:
+
+```bash
+python analyze_auditory_cues.py sounds/ --recursive
+```
+
+The four cues map to the events as follows: `insight-578` = start, `done-for-you-612` = stopping/end, `i-demand-attention-244` = sudden stop for crossing pedestrians, `gesture-192` = driving manoeuvres (turns, roundabout, traffic light, crosswalk).
+
 ## Scope
 
-This archive covers the evaluation data and statistical analysis. The Unity driving simulation and the three study videos are not part of this archive [TODO: add link or "available from the authors upon request"].
-
+This archive covers the auditory stimuli, the evaluation data (via Zenodo), and the statistical analysis. The Unity driving simulation and the three study videos are not part of this archive; they are available from the authors on request.
 
 ## License
 
-[TODO: e.g., MIT for code and CC BY 4.0 for data]
+- **Code** (`bvi-auditory-hav.R`, `analyze_auditory_cues.py`): MIT — see [`LICENSE`](LICENSE).
+- **Data** (`bvi-auditory-hav.xlsx` on Zenodo): CC BY 4.0.
+- **Sounds** (`sounds/`): CC BY 4.0, from [notificationsounds.com](https://notificationsounds.com/).
 
 ## Contact
 
@@ -153,4 +210,4 @@ Mark Colley — [m.colley@ucl.ac.uk](mailto:m.colley@ucl.ac.uk)
 
 ## Acknowledgments
 
-This work was conducted within the project 'SituWare', funded by the Federal Ministry for Economic Affairs and Energy (BMWi).
+This work was conducted within the project 'SituWare', funded by the Federal Ministry for Economic Affairs and Energy (BMWi). The authors thank all study participants.
