@@ -26,7 +26,44 @@ library(effectsize)
 library(emmeans)
 
 
-main_df <- readxl::read_xlsx(path = "bvi-auditory-hav.xlsx", sheet = "Results")
+########### Study data (archived on Zenodo, not part of this repository)
+
+# The study data are archived on Zenodo (CC BY 4.0) and are not stored in this
+# repository. They are downloaded once into "data/" on the first run and reused
+# afterwards. Delete the folder to force a fresh download.
+zenodo_doi <- "10.5281/zenodo.22145814"
+zenodo_url <- "https://zenodo.org/records/22145814/files/bvi-auditory-hav.xlsx?download=1"
+zenodo_md5 <- "8e3ba40c4723c5b8ebca430df6de98fa"
+data_file <- file.path("data", "bvi-auditory-hav.xlsx")
+
+if (!file.exists(data_file)) {
+  message("Downloading the study data from Zenodo (https://doi.org/", zenodo_doi, ") ...")
+  dir.create("data", showWarnings = FALSE)
+  status <- tryCatch(
+    utils::download.file(url = zenodo_url, destfile = data_file, mode = "wb"),
+    error = function(e) {
+      message(conditionMessage(e))
+      1L
+    }
+  )
+  if (!identical(status, 0L) || !file.exists(data_file)) {
+    unlink(data_file)
+    stop(
+      "Could not download the study data. Please download bvi-auditory-hav.xlsx manually\n",
+      "from https://zenodo.org/records/22145814 and place it in the \"data\" folder.",
+      call. = FALSE
+    )
+  }
+}
+
+stopifnot(
+  "The data file does not match the Zenodo checksum -- delete the \"data\" folder and re-run." =
+    unname(tools::md5sum(data_file)) == zenodo_md5
+)
+
+
+
+main_df <- readxl::read_xlsx(path = data_file, sheet = "Results")
 main_df <- as.data.frame(main_df)
 names(main_df)
 
@@ -71,7 +108,7 @@ labels_xlab <- c("1" = "Low Information", "2" = "Medium", "3" = "High Informatio
 
 ########### Demographics (Participants section)
 
-demo_df <- readxl::read_xlsx(path = "bvi-auditory-hav.xlsx", sheet = "cleaned")
+demo_df <- readxl::read_xlsx(path = data_file, sheet = "cleaned")
 demo_df <- as.data.frame(demo_df)
 
 demo_df$VIP <- demo_df$visualimpiarment
@@ -314,7 +351,7 @@ ggsave("plots/informationCommunica_interaction.pdf", width = 12, height = 9, dev
 #### Final Fragen ####
 
 
-main_df_final <- readxl::read_xlsx(path = "bvi-auditory-hav.xlsx", sheet = "Final")
+main_df_final <- readxl::read_xlsx(path = data_file, sheet = "Final")
 main_df_final <- as.data.frame(main_df_final)
 names(main_df_final)
 
